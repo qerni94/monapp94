@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon IPTV</title>
+  <link rel="stylesheet" href="tv.css">
+</head>
+<body>
+  <div id="app" class="hidden">
+    <nav id="side">
+      <div class="logo"><span class="l1">MON</span><span class="l2">IPTV</span></div>
+      <a class="f menu" data-tab="search" tabindex="-1"><i>⌕</i><span>Recherche</span></a>
+      <a class="f menu" data-tab="live" tabindex="-1"><i>▣</i><span>TV en direct</span></a>
+      <a class="f menu" data-tab="vod" tabindex="-1"><i>▶</i><span>Films</span></a>
+      <a class="f menu" data-tab="series" tabindex="-1"><i>▤</i><span>Séries</span></a>
+      <a class="f menu" data-tab="fav" tabindex="-1"><i>★</i><span>Favoris</span></a>
+      <a class="f menu" data-tab="lists" tabindex="-1"><i>☰</i><span>Mes listes</span></a>
+      <div class="side-foot" id="listName"></div>
+    </nav>
+    <section id="cats"></section>
+    <main id="main">
+      <header id="head"><h1 id="title"></h1><span id="count"></span></header>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <!-- connexion / ajout d'une liste -->
+  <div id="login" class="overlay hidden">
+    <div class="card">
+      <h1><span class="l1">MON</span> <span class="l2">IPTV</span></h1>
+      <p class="muted">Entre les identifiants Xtream de ton fournisseur.<br>
+        Astuce : tu peux coller le lien complet (…get.php?username=…&amp;password=…) dans « Adresse ».</p>
+      <label>Nom de la liste<input class="f" id="inName" placeholder="Ex. : Fournisseur 1" tabindex="-1"></label>
+      <label>Adresse du serveur<input class="f" id="inServer" placeholder="http://exemple.com:8080" tabindex="-1"></label>
+      <label>Utilisateur<input class="f" id="inUser" autocomplete="off" tabindex="-1"></label>
+      <label>Mot de passe<input class="f" id="inPass" type="password" tabindex="-1"></label>
+      <div class="row">
+        <button class="f btn" id="loginBtn" tabindex="-1">Se connecter</button>
+        <button class="f btn ghost hidden" id="loginCancel" tabindex="-1">Annuler</button>
+      </div>
+      <p id="loginError" class="error"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <div id="hint">OK : ouvrir · ≡ Menu : favori · ↩ Retour</div>
+  <script src="tv.js"></script>
+</body>
+</html>
