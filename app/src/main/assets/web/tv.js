@@ -422,10 +422,10 @@
   function enter() {
     var el = document.activeElement;
     if (!el || !el.classList || !el.classList.contains('f')) { move('down'); return; }
-    if (el.tagName === 'INPUT') { el.focus(); if (native) native.showKeyboard(); return; }
+    if (el.tagName === 'INPUT') { askText(el); return; }
     if (el.classList.contains('menu')) {
       selectTab(el.dataset.tab);
-      if (el.dataset.tab === 'search') setTimeout(function () { focusEl($('#q')); if (native) native.showKeyboard(); }, 50);
+      if (el.dataset.tab === 'search') setTimeout(function () { var q = $('#q'); focusEl(q); askText(q); }, 50);
       return;
     }
     if (el.dataset.cat) {
@@ -478,6 +478,26 @@
       else { renderList(); after(); }
     } else toast('Place-toi sur une chaîne, un film ou une série, puis appuie sur ≡ pour l\'ajouter aux favoris', 4000);
   }
+
+  // ---------- saisie de texte ----------
+  function labelOf(el) {
+    var l = el.closest('label');
+    var txt = l ? l.childNodes[0].textContent : '';
+    return (txt || el.placeholder || 'Saisie').trim();
+  }
+  function askText(el) {
+    if (native && native.askText) native.askText(el.id, labelOf(el), el.value || '', el.type === 'password');
+    else el.focus(); // navigateur de test : on tape directement
+  }
+  window.onTextInput = function (id, value) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.value = value;
+    el.dispatchEvent(new Event('input'));
+    focusEl(el);
+    // formulaire : on passe directement à la case suivante
+    if (el.closest('#login') && value) setTimeout(function () { move('down'); }, 50);
+  };
 
   // touches envoyées par l'appli Android
   window.tvKey = function (k) {
