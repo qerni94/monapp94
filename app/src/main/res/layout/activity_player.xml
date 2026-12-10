@@ -12,9 +12,8 @@
         app:surface_type="surface_view"
         app:resize_mode="fit"
         app:show_buffering="when_playing"
-        app:controller_autoshow="false" />
+        app:auto_show="false" />
 
-    <!-- nom de la chaîne affiché quelques secondes au zapping -->
     <TextView
         android:id="@+id/channel_info"
         android:layout_width="wrap_content"
