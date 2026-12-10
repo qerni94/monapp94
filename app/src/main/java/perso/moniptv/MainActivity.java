@@ -1,6 +1,10 @@
 package perso.moniptv;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.text.InputType;
+import android.widget.EditText;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -151,6 +155,43 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public double resumeOf(String url) {
             return prefs().getLong("pos:" + url, 0) / 1000.0;
+        }
+
+        /**
+         * Saisie de texte : ouvre une vraie fenêtre Android avec le clavier de la TV
+         * (le clavier ne s'ouvre pas de façon fiable dans la page elle-même).
+         */
+        @JavascriptInterface
+        public void askText(final String id, final String label, final String value, final boolean password) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    final EditText et = new EditText(MainActivity.this);
+                    et.setSingleLine(true);
+                    et.setText(value);
+                    et.setSelection(et.getText().length());
+                    et.setInputType(password
+                            ? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD
+                            : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+                    AlertDialog dlg = new AlertDialog.Builder(MainActivity.this)
+                            .setTitle(label)
+                            .setView(et)
+                            .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface d, int w) {
+                                    js("window.onTextInput && window.onTextInput(" + JSONObject.quote(id) + ","
+                                            + JSONObject.quote(et.getText().toString()) + ")");
+                                }
+                            })
+                            .setNegativeButton("Annuler", null)
+                            .create();
+                    if (dlg.getWindow() != null) {
+                        dlg.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+                    }
+                    dlg.show();
+                    et.requestFocus();
+                }
+            });
         }
 
         @JavascriptInterface
