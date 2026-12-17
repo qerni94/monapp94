@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon IPTV</title>
+  <title>MA TIVI</title>
   <link rel="stylesheet" href="tv.css">
 </head>
 <body>
   <div id="app" class="hidden">
     <nav id="side">
-      <div class="logo"><span class="l1">MON</span><span class="l2">IPTV</span></div>
+      <div class="logo"><span class="l1">MA</span><span class="l2">TIVI</span></div>
       <a class="f menu" data-tab="search" tabindex="-1"><i>⌕</i><span>Recherche</span></a>
       <a class="f menu" data-tab="live" tabindex="-1"><i>▣</i><span>TV en direct</span></a>
       <a class="f menu" data-tab="vod" tabindex="-1"><i>▶</i><span>Films</span></a>
@@ -28,7 +28,7 @@
   <!-- connexion / ajout d'une liste -->
   <div id="login" class="overlay hidden">
     <div class="card">
-      <h1><span class="l1">MON</span> <span class="l2">IPTV</span></h1>
+      <h1><span class="l1">MA</span> <span class="l2">TIVI</span></h1>
       <p class="muted">Entre les identifiants Xtream de ton fournisseur.<br>
         Astuce : tu peux coller le lien complet (…get.php?username=…&amp;password=…) dans « Adresse ».</p>
       <label>Nom de la liste<input class="f" id="inName" placeholder="Ex. : Fournisseur 1" tabindex="-1"></label>
@@ -43,8 +43,19 @@
     </div>
   </div>
 
+  <!-- menu d'une catégorie (Remonter / Masquer) -->
+  <div id="catMenu" class="overlay hidden">
+    <div class="card menu-card">
+      <div class="sec-title">Groupe</div>
+      <h2 id="catMenuName"></h2>
+      <a class="f mi" data-catact="up" tabindex="-1">↑ Remonter en haut</a>
+      <a class="f mi" data-catact="hide" tabindex="-1">✕ Masquer ce groupe</a>
+      <a class="f mi ghost" data-catact="cancel" tabindex="-1">Annuler</a>
+    </div>
+  </div>
+
   <div id="toast" class="hidden"></div>
-  <div id="hint">OK : ouvrir · ≡ Menu : favori · ↩ Retour</div>
+  <div id="hint">OK : ouvrir · ≡ sur un groupe : trier/masquer · ≡ sur une chaîne : favori · ↩ Retour</div>
   <script src="tv.js"></script>
 </body>
 </html>

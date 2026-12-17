@@ -1,7 +1,7 @@
 /* Mon IPTV — interface TV (navigation à la télécommande) */
 html { font-size: 1.2vw; } /* 1rem = 23px sur un écran 1920 px de large : lisible à 3 m */
 :root { --bg: #0b0c10; --panel: #15171d; --panel2: #1f222b; --line: rgba(255,255,255,.08);
-  --text: #f1f2f5; --muted: #8b93a3; --accent: #e5484d; --gold: #f5c518; }
+  --text: #f1f2f5; --muted: #8b93a3; --accent: #f7931e; --gold: #f5c518; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
   font-family: Roboto, "Segoe UI", sans-serif; }
@@ -109,3 +109,27 @@ body { font-size: 1rem; }
 #hint { position: fixed; right: 1.5rem; bottom: .8rem; color: var(--muted); font-size: .8rem; opacity: .8; }
 .empty { color: var(--muted); font-size: 1.2rem; padding: 2rem 0; }
 .spinner { color: var(--muted); padding: 2rem 0; font-size: 1.1rem; }
+
+/* ============ Accueil en rangées (Films / Séries) ============ */
+.hrow { margin: 0 0 1.8rem; }
+.hrow-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 .2rem .6rem; }
+.hrow-head h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.seeall { color: var(--muted); font-size: .95rem; padding: .3rem .6rem; border-radius: .5rem; }
+.seeall:focus { background: #fff; color: #000; }
+.hrow-track { display: flex; gap: .9rem; overflow-x: auto; overflow-y: hidden; padding: .3rem .2rem .6rem; scrollbar-width: none; }
+.hrow-track::-webkit-scrollbar { display: none; }
+.hrow-track .tile { flex: 0 0 auto; margin: 0; }
+
+/* ============ Catégories masquées ============ */
+.cat-hidden-head { margin: 1.2rem 1rem .3rem; padding-top: .8rem; border-top: 1px solid var(--line);
+  font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.cat.cat-off { color: var(--muted); opacity: .6; }
+.cat.cat-off:focus { opacity: 1; background: var(--panel2); color: #fff; box-shadow: inset .25rem 0 0 #3ba55d, 0 0 0 .12rem #fff; }
+
+/* ============ Menu d'une catégorie ============ */
+.menu-card { width: 30rem; }
+.menu-card h2 { margin: .2rem 0 1.2rem; font-size: 1.5rem; color: var(--accent); }
+.mi { display: block; padding: .9rem 1.1rem; margin-bottom: .6rem; border-radius: .6rem; background: var(--panel2);
+  color: var(--text); font-size: 1.15rem; }
+.mi.ghost { background: transparent; color: var(--muted); }
+.mi:focus { background: #fff; color: #000; transform: scale(1.02); }
