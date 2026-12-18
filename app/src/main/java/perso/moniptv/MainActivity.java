@@ -158,6 +158,31 @@ public class MainActivity extends Activity {
         }
 
         /**
+         * Toutes les progressions connues : { "<url>": { "pos": secondes, "seen": true } }.
+         * Sert à l'interface pour « Continuer à regarder » et marquer les épisodes vus.
+         */
+        @JavascriptInterface
+        public String progressAll() {
+            JSONObject out = new JSONObject();
+            try {
+                java.util.Map<String, ?> all = prefs().getAll();
+                for (String k : all.keySet()) {
+                    String url = null;
+                    boolean seen = false;
+                    double pos = 0;
+                    if (k.startsWith("pos:")) { url = k.substring(4); pos = ((Number) all.get(k)).longValue() / 1000.0; }
+                    else if (k.startsWith("seen:")) { url = k.substring(5); seen = Boolean.TRUE.equals(all.get(k)); }
+                    else continue;
+                    JSONObject e = out.optJSONObject(url);
+                    if (e == null) { e = new JSONObject(); out.put(url, e); }
+                    if (pos > 0) e.put("pos", pos);
+                    if (seen) e.put("seen", true);
+                }
+            } catch (Exception ignored) {}
+            return out.toString();
+        }
+
+        /**
          * Saisie de texte : ouvre une vraie fenêtre Android avec le clavier de la TV
          * (le clavier ne s'ouvre pas de façon fiable dans la page elle-même).
          */
@@ -213,6 +238,23 @@ public class MainActivity extends Activity {
                 public void run() {
                     InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
                     if (imm != null) imm.hideSoftInputFromWindow(web.getWindowToken(), 0);
+                }
+            });
+        }
+
+        /** Ouvre un lien (bande-annonce YouTube) dans l'appli YouTube ou le navigateur de la TV. */
+        @JavascriptInterface
+        public void openUrl(final String url) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent it = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(it);
+                    } catch (Exception e) {
+                        js("window.toast && window.toast('Impossible d\\'ouvrir la bande-annonce')");
+                    }
                 }
             });
         }

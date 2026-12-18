@@ -133,3 +133,96 @@ body { font-size: 1rem; }
   color: var(--text); font-size: 1.15rem; }
 .mi.ghost { background: transparent; color: var(--muted); }
 .mi:focus { background: #fff; color: #000; transform: scale(1.02); }
+
+/* ============ Outils d'accueil (tri) ============ */
+.home-tools { display: flex; gap: .8rem; margin: 0 .2rem 1rem; }
+.sortbtn { display: inline-block; background: var(--panel2); color: var(--text);
+  border-radius: .6rem; padding: .6rem 1.1rem; font-size: 1rem; }
+.sortbtn:focus { background: #fff; color: #000; transform: scale(1.03); }
+
+/* ============ Tuile « reprendre » ============ */
+.tile.resume .rbar { position: absolute; left: .4rem; right: .4rem; bottom: .4rem; height: .28rem;
+  background: var(--accent); border-radius: .2rem; opacity: .9; }
+.tile.resume .title { color: var(--accent); }
+
+/* ============ Dernières chaînes ============ */
+.recent { margin: 0 0 1.4rem; }
+.recent-head { display: flex; align-items: center; justify-content: space-between; margin: 0 .2rem .6rem; }
+.recent-head h3 { margin: 0; font-size: 1.05rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.recent-prev { background: rgba(247,147,30,.16); color: var(--accent); border-radius: .6rem; padding: .5rem 1rem; font-size: 1rem; font-weight: 600; }
+.recent-prev:focus { background: var(--accent); color: #1a1205; transform: scale(1.03); }
+.recent-track { display: flex; gap: .8rem; overflow-x: auto; padding: .2rem; scrollbar-width: none; }
+.recent-track::-webkit-scrollbar { display: none; }
+.recent-chip { flex: 0 0 auto; display: flex; align-items: center; gap: .6rem; max-width: 18rem;
+  background: var(--panel2); color: var(--text); border-radius: .7rem; padding: .6rem .9rem; }
+.recent-chip img { width: 2rem; height: 2rem; object-fit: contain; border-radius: .3rem; }
+.recent-chip .ic { font-size: 1.3rem; }
+.recent-chip .rn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1rem; }
+.recent-chip:focus { background: #fff; color: #000; transform: scale(1.03); }
+
+/* ============ Marques épisodes ============ */
+.ep .et { flex: 1; }
+.epmark { flex: 0 0 auto; font-size: .9rem; padding: .15rem .7rem; border-radius: 999px; font-weight: 600; margin-left: auto; }
+.epmark.seen { background: rgba(59,165,93,.2); color: #57c47d; }
+.epmark.mid { background: rgba(247,147,30,.2); color: var(--accent); }
+.ep.is-seen .n, .ep.is-seen .et { opacity: .55; }
+
+/* ============ Fiche film / série (TMDB) ============ */
+.fiche { position: relative; }
+.fiche::before { content: ''; position: absolute; inset: -1.5rem -1.5rem auto -1.5rem; height: 22rem;
+  background-image: var(--bd); background-size: cover; background-position: center top; opacity: .2;
+  -webkit-mask-image: linear-gradient(#000, transparent); z-index: 0; }
+.fiche > * { position: relative; z-index: 1; }
+.fiche-top { display: flex; gap: 1.6rem; }
+.fiche-poster { width: 13rem; height: 19.5rem; flex: 0 0 auto; border-radius: .8rem; background-size: cover; background-position: center;
+  box-shadow: 0 .6rem 2rem rgba(0,0,0,.5); }
+.fiche-meta { flex: 1; min-width: 0; }
+.fiche-meta h1 { margin: 0 0 .5rem; font-size: 2.1rem; }
+.fiche-sub { color: var(--muted); margin-bottom: 1rem; font-size: 1.1rem; }
+.fiche-note { color: var(--gold); font-weight: 700; }
+.fiche-btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.1rem; }
+.play-btn { background: var(--accent); color: #1a1205; border-radius: .7rem; padding: .8rem 1.6rem; font-size: 1.2rem; font-weight: 700; }
+.fav-btn, .ghost-btn { background: var(--panel2); color: var(--text); border-radius: .7rem; padding: .8rem 1.4rem; font-size: 1.1rem; }
+.play-btn:focus, .fav-btn:focus, .ghost-btn:focus { outline: none; box-shadow: 0 0 0 .2rem #fff; transform: scale(1.04); }
+.play-btn:focus { background: #fff; color: #000; }
+.fiche-overview { line-height: 1.5; max-width: 60ch; color: #d6d9e0; font-size: 1.05rem; }
+.fiche-h { margin: 1.6rem 0 .8rem; font-size: 1.3rem; }
+.cast-row, .rec-row { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: .6rem; scrollbar-width: none; }
+.cast-row::-webkit-scrollbar, .rec-row::-webkit-scrollbar { display: none; }
+.cast { flex: 0 0 7rem; width: 7rem; text-align: center; }
+.cast-img { width: 7rem; height: 7rem; border-radius: 50%; background-size: cover; background-position: center; }
+.cast-img.noimg { display: flex; align-items: center; justify-content: center; background: var(--panel2); font-size: 2.2rem; color: var(--muted); }
+.cast-n { font-size: .95rem; margin-top: .4rem; font-weight: 600; }
+.cast-c { font-size: .85rem; color: var(--muted); }
+.rec { flex: 0 0 8rem; width: 8rem; }
+.rec-img { width: 8rem; height: 12rem; border-radius: .5rem; background-size: cover; background-position: center; }
+.rec-img.noimg { display: flex; align-items: center; justify-content: center; text-align: center; padding: .5rem; background: var(--panel2); font-size: .85rem; color: var(--muted); }
+.rec:focus .rec-img { outline: .18rem solid #fff; outline-offset: .15rem; }
+.rec-t { font-size: .85rem; margin-top: .4rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ============ Accueil TV : bandeau en vedette ============ */
+#hero { position: relative; height: 26rem; border-radius: 1rem; overflow: hidden; margin-bottom: 1.8rem; }
+.hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 20%; }
+.hero-shade { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(8,9,12,.95) 0%, rgba(8,9,12,.6) 42%, rgba(8,9,12,.1) 100%),
+  linear-gradient(0deg, rgba(8,9,12,.9), transparent 55%); }
+.hero-info { position: absolute; left: 2.4rem; bottom: 2.4rem; max-width: 60%; z-index: 2; }
+.hero-tag { display: inline-block; background: var(--accent); color: #1a1205; font-weight: 700; font-size: .85rem; padding: .2rem .7rem; border-radius: .4rem; margin-bottom: .8rem; }
+.hero-info h1 { margin: 0 0 .5rem; font-size: 2.6rem; text-shadow: 0 .2rem 1.2rem rgba(0,0,0,.6); }
+.hero-sub { color: #d6d9e0; margin-bottom: .7rem; font-size: 1.1rem; }
+.hero-plot { color: #c3c7d0; line-height: 1.45; margin: 0 0 1.1rem; font-size: 1.05rem; }
+.hero-btn { display: inline-block; background: #fff; color: #111; border-radius: 2rem; padding: .7rem 1.6rem; font-size: 1.15rem; font-weight: 700; }
+.hero-btn:focus { outline: none; box-shadow: 0 0 0 .22rem var(--accent); transform: scale(1.04); background: #fff; }
+.hero-dots { position: absolute; right: 1.6rem; bottom: 1.4rem; display: flex; gap: .4rem; z-index: 2; }
+.hero-dots .dot { width: .55rem; height: .55rem; border-radius: 50%; background: rgba(255,255,255,.35); }
+.hero-dots .dot.on { background: var(--accent); }
+
+/* ============ Rangées Tendance numérotées ============ */
+.rank-track { gap: 2.6rem !important; padding-left: .6rem; }
+.rank { position: relative; flex: 0 0 9rem; width: 9rem; }
+.rank-n { position: absolute; left: -1.5rem; bottom: 1rem; font-size: 5rem; font-weight: 800; line-height: .8;
+  color: #0a0b0e; -webkit-text-stroke: .18rem rgba(255,255,255,.55); z-index: 1; font-family: Arial, sans-serif; }
+.rank-img { width: 9rem; height: 13.5rem; border-radius: .6rem; background-size: cover; background-position: center; box-shadow: 0 .4rem 1.2rem rgba(0,0,0,.5); }
+.rank-img.noimg { display: flex; align-items: center; justify-content: center; text-align: center; padding: .5rem; background: var(--panel2); color: var(--muted); font-size: .85rem; }
+.rank:focus .rank-img { outline: .18rem solid #fff; outline-offset: .15rem; transform: scale(1.05); }
+.rank-t { font-size: .9rem; margin-top: .4rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
