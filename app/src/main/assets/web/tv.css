@@ -226,3 +226,5 @@ body { font-size: 1rem; }
 .rank-img.noimg { display: flex; align-items: center; justify-content: center; text-align: center; padding: .5rem; background: var(--panel2); color: var(--muted); font-size: .85rem; }
 .rank:focus .rank-img { outline: .18rem solid #fff; outline-offset: .15rem; transform: scale(1.05); }
 .rank-t { font-size: .9rem; margin-top: .4rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.trend-loading { padding: 1.2rem .4rem; }

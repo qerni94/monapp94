@@ -503,22 +503,27 @@
   function renderAccueil() {
     S.series = null; S.fiche = null;
     setHead('Accueil', '');
-    $('#content').innerHTML = '<div class="spinner">Chargement…</div>';
+    // 1) affichage INSTANTANÉ : « Reprendre le visionnage » (local)
+    var cont = continueEntries('vod').concat(continueEntries('series'))
+      .sort(function (a, b) { return (b.meta.updated || 0) - (a.meta.updated || 0); }).slice(0, 24);
+    var contHtml = cont.length ? '<div class="hrow"><div class="hrow-head"><h2>Reprendre le visionnage</h2></div><div class="hrow-track">' + cont.map(resumeTile).join('') + '</div></div>' : '';
+    $('#content').innerHTML = '<div id="heroSlot"></div>' + contHtml + '<div id="trendSlot" class="muted trend-loading">Chargement des tendances…</div>';
+    var keepMenu = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('menu');
+    if (!keepMenu) { var f0 = $('#content .f'); if (f0) focusEl(f0); }
+    // 2) tendances TMDB en arrière-plan
     Promise.all([trendingTv('movie').catch(function () { return []; }), trendingTv('tv').catch(function () { return []; })]).then(function (res) {
       if (S.tab !== 'home') return;
       var tm = res[0], tt = res[1];
       var heroItems = tm.concat(tt).filter(function (x) { return x.backdrop_path; }).slice(0, 8);
-      var html = heroItems.length ? '<section id="hero">' + heroInnerTv(heroItems, 0) + '</section>' : '';
-      var cont = continueEntries('vod').concat(continueEntries('series'))
-        .sort(function (a, b) { return (b.meta.updated || 0) - (a.meta.updated || 0); }).slice(0, 24);
-      if (cont.length) html += '<div class="hrow"><div class="hrow-head"><h2>Reprendre le visionnage</h2></div><div class="hrow-track">' + cont.map(resumeTile).join('') + '</div></div>';
-      html += rankRowTv('Films tendance', tm);
-      html += rankRowTv('Séries tendance', tt);
-      if (!tm.length && !tt.length && !cont.length) html = '<div class="empty">Accueil indisponible (TMDB injoignable). Choisis TV, Films ou Séries à gauche.</div>';
-      var keepMenu = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('menu');
-      $('#content').innerHTML = html;
+      var hs = document.getElementById('heroSlot');
+      if (hs) hs.outerHTML = heroItems.length ? '<section id="hero">' + heroInnerTv(heroItems, 0) + '</section>' : '';
+      var ts = document.getElementById('trendSlot');
+      if (ts) {
+        var rows = rankRowTv('Films tendance', tm) + rankRowTv('Séries tendance', tt);
+        ts.outerHTML = rows || (cont.length ? '' : '<div class="empty">Tendances indisponibles (TMDB injoignable). Choisis TV, Films ou Séries à gauche.</div>');
+      }
       startHeroTv(heroItems);
-      if (!keepMenu) focusEl($('#content .f'));
+      if (!keepMenu && document.activeElement === document.body) { var f1 = $('#content .f'); if (f1) focusEl(f1); }
     });
   }
 
