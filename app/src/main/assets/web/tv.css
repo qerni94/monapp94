@@ -228,3 +228,12 @@ body { font-size: 1rem; }
 .rank-t { font-size: .9rem; margin-top: .4rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .trend-loading { padding: 1.2rem .4rem; }
+
+/* ---- Favoris par type + Personnaliser (TV) ---- */
+.fav-sec { margin-bottom: 1.8rem; }
+.fav-sec .fiche-h { margin: 0 0 .8rem; }
+.perso-bar { margin: 1.2rem .2rem 2rem; }
+
+/* rangée d'accueil en attente de chargement (hauteur stable) */
+.row-wait { display: inline-flex; align-items: center; height: 13.5rem; padding: 0 1.2rem; color: var(--muted); font-size: 1rem; }
+.side-ver { margin-top: .4rem; color: var(--muted); font-size: .7rem; opacity: .6; letter-spacing: .04em; }

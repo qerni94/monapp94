@@ -18,6 +18,7 @@
       <a class="f menu" data-tab="fav" tabindex="-1"><i>★</i><span>Favoris</span></a>
       <a class="f menu" data-tab="lists" tabindex="-1"><i>☰</i><span>Mes listes</span></a>
       <div class="side-foot" id="listName"></div>
+      <div class="side-ver">v10 · rapide</div>
     </nav>
     <section id="cats"></section>
     <main id="main">
@@ -51,9 +52,13 @@
       <h2 id="catMenuName"></h2>
       <a class="f mi" data-catact="up" tabindex="-1">↑ Remonter en haut</a>
       <a class="f mi" data-catact="hide" tabindex="-1">✕ Masquer ce groupe</a>
+      <a class="f mi" data-catact="pin" tabindex="-1">📌 Épingler à l'accueil</a>
       <a class="f mi ghost" data-catact="cancel" tabindex="-1">Annuler</a>
     </div>
   </div>
+
+  <!-- personnaliser l'accueil / autres sources -->
+  <div id="homeMenu" class="overlay hidden"><div class="card menu-card" id="homeMenuBox"></div></div>
 
   <div id="toast" class="hidden"></div>
   <div id="hint">OK : ouvrir · ≡ sur un groupe : trier/masquer · ≡ sur une chaîne : favori · ↩ Retour</div>
